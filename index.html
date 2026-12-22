@@ -8,57 +8,32 @@
 <meta property="og:title" content="Lotus — Do caos à clareza">
 <meta property="og:description" content="Consultoria de sistemas, processos e IA para pequenas e médias empresas.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/lotus-symbol-black.png">
 <link rel="apple-touch-icon" href="assets/lotus-symbol-black.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lotus.css">
+<link rel="stylesheet" href="assets/erp-demo.css">
+<link rel="stylesheet" href="assets/agents-flow.css">
 <style>
-  :root{--black:#000;--green:#39ff14;--maxw:1280px}
-  body,.ctaband{--bg:#000;--fg:#fff;--muted:rgba(255,255,255,.58);--line:rgba(255,255,255,.17);--faint:rgba(255,255,255,.08);--tint:rgba(255,255,255,.035);--accent:#39ff14;--inv:1}
-  [data-theme="light"]{--bg:#f5f5f3;--fg:#111;--muted:rgba(17,17,17,.62);--line:rgba(17,17,17,.15);--faint:rgba(17,17,17,.08);--tint:rgba(17,17,17,.03);--accent:#177a00;--inv:0;background:var(--bg);color:var(--fg)}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;background:var(--black)}
-  body{font-family:'Outfit',sans-serif;color:var(--fg);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  body:before{content:"";position:fixed;inset:-25vh -20vw auto;height:75vh;z-index:-1;background:radial-gradient(ellipse at 50% 0,rgba(57,255,20,.11),rgba(0,0,0,0) 62%);filter:blur(42px);opacity:var(--inv);pointer-events:none}
-  h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;line-height:.98;letter-spacing:-.04em}
-  h3,h4{font-family:'General Sans','Outfit',sans-serif;line-height:1.12;letter-spacing:-.025em}
-  a{color:inherit;text-decoration:none}
-  .wrap{width:min(100% - 56px,var(--maxw));margin:0 auto}
-  .eyebrow{font-family:'General Sans','Outfit',sans-serif;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 25px;border:1px solid var(--line);border-radius:999px;font-family:'Outfit',sans-serif;font-size:15px;font-weight:500;letter-spacing:.02em;cursor:pointer;transition:color .35s,background .35s,border-color .35s,transform .35s cubic-bezier(.16,1,.3,1)}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-accent,.btn-light{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-  .btn-accent:hover,.btn-light:hover{background:var(--green);border-color:var(--green);color:#000}
-  .btn-ghost{background:var(--tint);color:var(--fg)}.btn-ghost:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-  .blinking-dot{width:9px;height:9px;background:var(--green);border-radius:50%;position:relative;display:inline-block;animation:pulse-glow 2s infinite ease-in-out}
-  .blinking-dot:after{content:"";position:absolute;inset:-5px;background:rgba(57,255,20,.45);border-radius:50%;animation:wave-expand 2s infinite ease-in-out}
-  @keyframes pulse-glow{0%,100%{opacity:.5;transform:scale(.85);box-shadow:0 0 4px rgba(57,255,20,.3)}50%{opacity:1;transform:scale(1.1);box-shadow:0 0 12px rgba(57,255,20,.9)}}
-  @keyframes wave-expand{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+  body:before{content:"";position:fixed;inset:-25vh -20vw auto;height:75vh;z-index:-1;background:radial-gradient(ellipse at 50% 0,rgba(57,255,20,.11),rgba(0,0,0,0) 62%);filter:blur(42px);pointer-events:none}
 
-  header.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 90%,transparent),transparent);transition:background .3s,border-color .3s}
-  header.nav.scrolled{background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--faint);backdrop-filter:blur(18px)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:82px;width:min(100% - 56px,var(--maxw));margin:0 auto}
-  .brand{display:flex;align-items:center;gap:11px}
-  .brand img{height:34px;filter:invert(var(--inv))}
-  .brand span{font-family:'General Sans','Outfit',sans-serif;font-weight:500;font-size:17px;letter-spacing:.22em;text-transform:uppercase;color:var(--fg)}
-  .nav-links{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:400}
-  .nav-links a{color:var(--muted);transition:color .25s}.nav-links a:hover{color:var(--fg)}
-  .nav-links a.btn-accent{min-height:42px;padding:0 19px;color:var(--bg)}
-  .menu-button{display:none;width:44px;height:44px;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--tint);color:var(--fg);font-size:21px;line-height:1;cursor:pointer}
-
-  .hero{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:flex-start;overflow:hidden;padding:clamp(140px,18vh,205px) 0 105px;border-bottom:1px solid var(--line)}
+  /* HERO — encolhe e esmaece ao rolar, a flor gira devagar */
+  .hero{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:flex-start;overflow:hidden;padding:clamp(150px,19vh,210px) 0 105px}
   .hero:before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(circle at 76% 67%,rgba(57,255,20,.18),transparent 12%),radial-gradient(circle at 76% 67%,rgba(255,255,255,.12),transparent 28%),linear-gradient(to bottom,var(--bg) 0%,color-mix(in srgb,var(--bg) 28%,transparent) 58%,var(--bg) 100%)}
   .hero:after{content:"";position:absolute;z-index:-1;width:min(66vw,800px);aspect-ratio:1;right:-7vw;bottom:-28%;border-radius:50%;background:radial-gradient(circle,rgba(57,255,20,.17) 0 1%,rgba(255,255,255,.07) 4%,rgba(0,0,0,0) 63%);filter:blur(8px);animation:breathe 7s ease-in-out infinite}
   @keyframes breathe{50%{transform:scale(1.09);opacity:.7}}
-  .hero>.wrap{position:relative;z-index:2}
-  .hero img.petal{position:absolute;right:-4vw;bottom:-14vw;width:min(62vw,780px);opacity:.22;z-index:0;filter:invert(calc(1 - var(--inv))) drop-shadow(0 0 55px rgba(57,255,20,.25))}
-  .hero h1{font-size:clamp(4.6rem,10.3vw,9.3rem);max-width:8.6ch;margin-top:23px;color:var(--fg)}
+  .hero>.wrap{position:relative;z-index:2;transform:translateY(calc(var(--p,0) * -70px)) scale(calc(1 - var(--p,0) * .06));opacity:calc(1 - var(--p,0) * 1.25);transform-origin:20% 30%;will-change:transform,opacity}
+  .hero img.petal{position:absolute;right:-4vw;bottom:-14vw;width:min(62vw,780px);opacity:.22;z-index:0;filter:drop-shadow(0 0 55px rgba(57,255,20,.25));transform:rotate(calc(var(--p,0) * 14deg)) scale(calc(1 + var(--p,0) * .18));will-change:transform}
+  .hero h1{font-size:clamp(4.6rem,10.3vw,9.3rem);max-width:8.6ch;margin-top:23px}
   .hero p.sub{color:var(--muted);font-size:clamp(1.02rem,1.5vw,1.22rem);font-weight:300;max-width:57ch;margin-top:30px}
   .hero .cta{display:flex;gap:13px;flex-wrap:wrap;margin-top:37px}
-  .chips{display:flex;gap:8px;flex-wrap:wrap;max-width:760px;margin-top:68px;padding-top:22px;border-top:1px solid var(--line)}
-  .chip{font-size:11px;color:var(--muted);background:var(--tint);border:1px solid var(--faint);padding:7px 12px;border-radius:999px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;max-width:780px;margin-top:64px}
+  .chip{font-size:11.5px;color:var(--muted);padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);animation:chip-in .8s var(--ease) backwards}
+  @keyframes chip-in{from{opacity:0;transform:translateY(14px) scale(.96)}}
   .hero-wordmark{position:absolute;left:-.025em;bottom:-.1em;z-index:1;font-family:'General Sans','Outfit',sans-serif;font-size:clamp(7rem,20vw,19rem);font-weight:400;line-height:.72;letter-spacing:-.075em;color:color-mix(in srgb,var(--fg) 6%,transparent);white-space:nowrap;pointer-events:none}
   .hero-title .word-wrapper{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
   .hero-title .word-inner{display:inline-block;opacity:0;transform:translateY(105%);filter:blur(20px);animation:word-reveal 1.3s cubic-bezier(.05,.9,.1,1) forwards}
@@ -66,108 +41,155 @@
   .hero-wordmark .letter-wrapper{display:inline-block;overflow:hidden;vertical-align:bottom;line-height:.8}
   .hero-wordmark .letter-inner{display:inline-block;opacity:0;transform:translateX(-105%);filter:blur(20px);animation:letter-reveal 1.2s cubic-bezier(.05,.9,.1,1) forwards}
   @keyframes letter-reveal{25%{opacity:1}100%{opacity:1;transform:translateX(0);filter:blur(0)}}
+  .scroll-cue{position:absolute;left:50%;bottom:28px;z-index:3;width:26px;height:42px;margin-left:-13px;border:1.5px solid var(--line);border-radius:999px;opacity:calc(1 - var(--p,0) * 4)}
+  .scroll-cue:after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:3px;background:var(--fg);animation:cue 1.8s var(--ease) infinite}
+  @keyframes cue{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 
-  section.block{position:relative;padding:clamp(95px,12vw,160px) 0;border-bottom:1px solid var(--faint)}
-  .sec-head{display:grid;grid-template-columns:minmax(180px,.58fr) 1.7fr;column-gap:clamp(28px,7vw,110px);margin-bottom:72px}
-  .sec-head .eyebrow{padding-top:10px}
-  .sec-head h2{grid-column:2;font-size:clamp(3rem,6vw,6.2rem);max-width:11.5ch}
-  .sec-head>p:last-child{grid-column:2;max-width:58ch;color:var(--muted);font-size:1.05rem;font-weight:300;margin-top:25px}
-  .reveal{opacity:0;transform:translateY(42px);filter:blur(8px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .9s}
-  .reveal.visible{opacity:1;transform:none;filter:none}
 
-  .grid{display:grid}.g3{grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-  .svc{position:relative;min-height:365px;padding:30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(145deg,var(--tint),transparent);transition:background .4s,transform .4s cubic-bezier(.16,1,.3,1)}
-  .svc:hover{background:linear-gradient(145deg,rgba(57,255,20,.10),var(--tint));transform:translateY(-7px)}
-  .svc .n{position:absolute;right:27px;top:27px;font-family:'General Sans';font-size:11px;color:color-mix(in srgb,var(--fg) 32%,transparent)}
-  .svc .ic{width:49px;height:49px;display:grid;place-items:center;margin-bottom:60px;border:1px solid var(--line);border-radius:50%;background:var(--tint)}
-  .svc .ic svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-  .svc h3{max-width:19ch;font-size:1.22rem;font-weight:500;margin-bottom:13px}
+  /* CLIENTES — mosaico com contador e faixa de nichos */
+  #clientes{padding-bottom:0}
+  .clients{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .c-stat{grid-column:span 2;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:clamp(28px,3.6vw,44px);border-radius:var(--r-lg);background:#0b0b0c;color:#fff;--muted:rgba(255,255,255,.62)}
+  .c-stat:before{content:"";position:absolute;width:460px;height:460px;right:-120px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgba(57,255,20,.28),transparent 65%);filter:blur(20px);animation:breathe 7s ease-in-out infinite}
+  .c-stat .big{position:relative;font:400 clamp(6rem,13vw,11rem)/.85 'Playfair Display',Georgia,serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+  .c-stat .big sup{font-size:.42em;vertical-align:.95em;margin-right:.04em;color:var(--green)}
+  .c-stat h3{position:relative;font-size:clamp(1.3rem,2vw,1.7rem);font-weight:500;max-width:18ch;margin-top:18px}
+  .c-stat p{position:relative;color:var(--muted);font-weight:300;font-size:14.5px;max-width:42ch;margin-top:10px}
+  .niches{position:relative;margin:30px calc(clamp(28px,3.6vw,44px) * -1) 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .niches-track{display:flex;gap:8px;width:max-content;animation:marquee 32s linear infinite}
+  .c-stat:hover .niches-track{animation-play-state:paused}
+  .niches span{flex:none;font-size:12.5px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.8);white-space:nowrap}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  .client{position:relative;display:flex;flex-direction:column;padding:22px 24px;border-radius:var(--r-lg);overflow:hidden;transition:opacity 1s var(--ease),transform 1.1s var(--ease),filter 1s var(--ease),translate .6s var(--ease),scale .6s var(--ease);transition-delay:var(--d,0s),var(--d,0s),var(--d,0s),0s,0s}
+  .client:hover{translate:0 -6px;scale:1.01}
+  .client .logo{flex:1;display:grid;place-items:center;min-height:120px}
+  .client .logo img{max-width:78%;max-height:74px;width:auto;height:auto;filter:grayscale(1) contrast(1.1);opacity:.62;transition:filter .6s var(--ease),opacity .6s var(--ease),transform .8s var(--ease)}
+  .client:hover .logo img,.client:focus-visible .logo img{filter:none;opacity:1;transform:scale(1.06)}
+  .client .meta{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+  .client .meta strong{display:block;font:500 14.5px 'General Sans','Outfit',sans-serif;letter-spacing:-.01em}
+  .client .meta small{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin-top:2px}
+  .client .meta i{flex:none;font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--muted);transition:background .3s,color .3s,transform .45s var(--ease)}
+  .client:hover .meta i{background:var(--fg);color:var(--bg);transform:rotate(-45deg)}
+
+  /* SERVIÇOS — mosaico de cartões de vidro */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .svc{position:relative;display:flex;flex-direction:column;min-height:350px;padding:30px;border-radius:var(--r-lg);overflow:hidden}
+  .svc,.pill-card,.step{transition:opacity 1s var(--ease),transform 1.1s var(--ease),filter 1s var(--ease),translate .6s var(--ease),scale .6s var(--ease);transition-delay:var(--d,0s),var(--d,0s),var(--d,0s),0s,0s}
+  .svc:hover,.pill-card:hover{translate:0 -6px;scale:1.01}
+  .svc .n{position:absolute;right:28px;top:28px;font-family:'General Sans';font-size:11px;color:color-mix(in srgb,var(--fg) 32%,transparent)}
+  .svc .ic{width:52px;height:52px;display:grid;place-items:center;margin-bottom:auto;border-radius:16px;background:var(--fg);transition:transform .6s var(--ease)}
+  .svc:hover .ic{transform:rotate(-6deg) scale(1.06)}
+  .svc .ic svg{width:23px;height:23px;stroke:var(--bg);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .svc h3{max-width:19ch;font-size:1.25rem;font-weight:500;margin:56px 0 12px}
   .svc p{color:var(--muted);font-size:14px;font-weight:300}
-  .svc .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:21px}
-  .svc .tags span{font-size:10px;color:var(--muted);border:1px solid var(--faint);padding:5px 9px;border-radius:999px}
+  .svc .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+  .svc .tags span{font-size:10.5px;color:var(--muted);background:var(--tint);padding:5px 10px;border-radius:999px}
+  #servicos{background:radial-gradient(60% 40% at 15% 35%,rgba(57,255,20,.06),transparent 70%),radial-gradient(50% 40% at 90% 80%,rgba(24,54,93,.08),transparent 70%),var(--bg)}
 
-  .apps{background:radial-gradient(circle at 50% 45%,var(--tint),transparent 42%)}
-  .app-list{display:grid;gap:20px}
-  .app-card{display:grid;grid-template-columns:.72fr 1.28fr;min-height:420px;overflow:hidden;border:1px solid var(--line);border-radius:3px;background:var(--tint);transition:border-color .4s,transform .4s cubic-bezier(.16,1,.3,1),background .4s}
-  .app-card:hover{transform:translateY(-7px);border-color:rgba(57,255,20,.6);background:var(--tint)}
-  .app-brand{position:relative;display:grid;place-items:center;padding:54px;background:#e8e8e8;overflow:hidden}
-  .app-brand:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:var(--green);filter:blur(85px);opacity:.23;transition:transform .6s}
-  .app-card:hover .app-brand:after{transform:scale(1.35)}
-  .app-brand img{position:relative;z-index:1;width:min(100%,330px)}
-  .app-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(35px,6vw,76px)}
-  .app-copy .status{align-self:flex-start;border-radius:999px;border:1px solid rgba(57,255,20,.38);color:var(--accent);padding:6px 11px;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
-  .app-copy h3{margin:24px 0 15px;font-size:clamp(1.8rem,3vw,3.2rem);font-weight:400;max-width:19ch}
-  .app-copy p{max-width:58ch;color:var(--muted);font-weight:300}
-  .app-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.app-points span{border:1px solid var(--faint);border-radius:999px;padding:6px 11px;color:var(--muted);font-size:11px}
-  .app-action{display:flex;align-items:center;gap:9px;margin-top:31px;font-size:14px;font-weight:500}.app-action span{color:var(--accent);font-size:22px;transition:transform .25s}.app-card:hover .app-action span{transform:translateX(6px)}
+  /* APLICATIVOS — demonstração em movimento */
+  .apps{overflow:hidden}
+  .app-list{display:grid;gap:28px}
+  .showcase{position:relative;display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4.5vw,60px);border-radius:36px;overflow:hidden}
+  .showcase .spotlight{position:absolute;width:520px;height:520px;right:8%;top:10%;border-radius:50%;background:var(--app-glow);filter:blur(110px);opacity:.28;pointer-events:none}
+  .app-logo{height:42px;width:auto;filter:invert(1);margin-bottom:28px}
+  .showcase h3{font-size:clamp(1.8rem,3vw,3rem);font-weight:400;max-width:16ch;margin-bottom:16px}
+  .showcase p{max-width:46ch;color:var(--muted);font-weight:300}
+  .app-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .app-head .app-logo{margin-bottom:0}
+  .new-badge{padding:5px 11px;border-radius:999px;background:var(--green);color:#000;font-size:11px;font-weight:600;letter-spacing:.04em}
+  .showcase .erp-tag{font-family:'General Sans','Outfit',sans-serif;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  .modules{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px;list-style:none}
+  .modules li{font-size:12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:rgba(255,255,255,.78)}
+  .app-action{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-size:15px;font-weight:500}
+  .app-action span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#000;transition:transform .45s var(--ease),background .3s}
+  .app-action:hover span{transform:translateX(5px);background:var(--green)}
+  .stage{position:relative;perspective:1600px;padding:0 0 4% 0}
+  .laptop{position:relative;width:80%;margin-left:0;transform-origin:50% 100%;transform:rotateX(calc((1 - var(--p,1)) * 22deg)) translateY(calc((1 - var(--p,1)) * 50px)) scale(calc(.9 + var(--p,1) * .1));will-change:transform}
+  .laptop .bezel{position:relative;aspect-ratio:16/10;padding:1.6%;border-radius:16px;background:#0c0c0d;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 1px #000,0 40px 80px rgba(0,0,0,.6)}
+  .laptop .base{height:12px;margin:0 -3.5%;border-radius:0 0 14px 14px;background:linear-gradient(#2b2b2e,#151517);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+  .laptop .base:before{content:"";display:block;width:16%;height:5px;margin:0 auto;border-radius:0 0 8px 8px;background:#0b0b0c}
+  .screen{position:relative;height:100%;overflow:hidden;border-radius:6px;background:#f4f6f8}
+  .phone{position:absolute;right:0;bottom:0;width:21%;aspect-ratio:390/844;padding:2.2%;border-radius:18% / 8.5%;background:#0c0c0d;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px rgba(0,0,0,.6);transform:translateY(calc((1 - var(--p,1)) * 120px)) rotate(calc((1 - var(--p,1)) * 6deg));will-change:transform}
+  .phone .screen{border-radius:15% / 7%}
+  .phone:before{content:"";position:absolute;z-index:2;top:3.4%;left:50%;width:30%;height:3.2%;margin-left:-15%;border-radius:99px;background:#000}
 
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
-  .step{position:relative;min-height:250px;padding:29px 27px;border-right:1px solid var(--line)}.step:last-child{border-right:0}
-  .step .num{font-family:'General Sans';font-size:12px;color:var(--accent)}
-  .step h3{font-size:1.25rem;font-weight:500;margin:82px 0 11px}
+  /* PROCESSO — linha que se preenche com a rolagem */
+  .steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:44px}
+  .steps:before,.steps:after{content:"";position:absolute;top:13px;left:14px;right:14px;height:2px;border-radius:2px;background:var(--line)}
+  .steps:after{right:auto;width:calc((100% - 28px) * var(--p,1));background:linear-gradient(90deg,var(--accent),var(--green))}
+  .step{position:relative;padding:30px 26px 32px;border-radius:var(--r-lg);min-height:250px}
+  .step .dot{position:absolute;top:-44px;left:0;width:28px;height:28px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font:500 11px 'General Sans',sans-serif;color:var(--muted)}
+  .step .dot:after{content:"";position:absolute;inset:-2px;border-radius:50%;background:var(--accent);opacity:clamp(0,calc(var(--p,1) * 4.2 - var(--i)),1);transform:scale(clamp(.4,calc(var(--p,1) * 4.2 - var(--i)),1));transition:opacity .2s}
+  .step .dot b{position:relative;z-index:1;font-weight:500;mix-blend-mode:difference;color:#fff}
+  .step h3{font-size:1.3rem;font-weight:500;margin:48px 0 11px}
   .step p{color:var(--muted);font-size:14px;font-weight:300}
 
-  .why{background:linear-gradient(180deg,transparent,var(--tint),transparent)}
-  .pill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line)}
-  .pill-card{position:relative;min-height:260px;padding:32px 26px;border-right:1px solid var(--line)}.pill-card:last-child{border-right:0}
-  .pill-card:before{content:"";display:block;width:8px;height:8px;margin-bottom:100px;background:var(--green);border-radius:50%;box-shadow:0 0 16px rgba(57,255,20,.85)}
-  .pill-card h3{font-size:1.22rem;font-weight:500;margin-bottom:8px}.pill-card p{color:var(--muted);font-size:14px;font-weight:300}
+  /* POR QUE — frase que acende com a rolagem */
+  .why-statement{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2.1rem,4.6vw,4.4rem);line-height:1.08;letter-spacing:-.03em;max-width:20ch;margin-bottom:90px}
+  .pill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .pill-card{position:relative;min-height:250px;padding:30px 26px;border-radius:var(--r-lg);overflow:hidden}
+  .pill-card h3:before{content:"";display:block;width:8px;height:8px;margin-bottom:96px;background:var(--green);border-radius:50%;box-shadow:0 0 16px rgba(57,255,20,.85)}
+  .pill-card h3{font-size:1.25rem;font-weight:500;margin-bottom:8px}.pill-card p{color:var(--muted);font-size:14px;font-weight:300}
 
-  #contato{padding-bottom:80px}
-  .ctaband{min-height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 34px;text-align:center;color:var(--fg);position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:3px;background:radial-gradient(circle at 50% 100%,rgba(57,255,20,.16),transparent 36%),#050505}
-  .ctaband img.petal{position:absolute;z-index:-1;right:50%;bottom:-250px;transform:translateX(50%);width:min(720px,85vw);opacity:.13;filter:drop-shadow(0 0 45px rgba(57,255,20,.25))}
+  /* SOBRE — chamada para a página */
+  .about-teaser{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(24px,4vw,56px);padding:clamp(26px,4vw,48px);border-radius:36px}
+  .about-teaser .portrait{width:clamp(110px,13vw,170px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px var(--glass),0 20px 40px rgba(17,17,17,.15)}
+  .about-teaser .portrait img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.2s var(--ease)}
+  .about-teaser:hover .portrait img{transform:scale(1.22)}
+  .about-teaser h2{font-size:clamp(2rem,3.6vw,3.4rem);max-width:18ch;margin:14px 0 12px}
+  .about-teaser p{color:var(--muted);max-width:56ch;font-weight:300}
+
+  /* CONTATO */
+  #contato{padding-top:0;padding-bottom:80px}
+  .ctaband{min-height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 34px;text-align:center;color:var(--fg);position:relative;isolation:isolate;overflow:hidden;border-radius:36px;background:radial-gradient(circle at 50% 100%,rgba(57,255,20,.18),transparent 40%),#050505;transform:scale(calc(.92 + var(--p,1) * .08));will-change:transform}
+  .ctaband img.petal{position:absolute;z-index:-1;left:50%;bottom:-250px;width:min(720px,85vw);opacity:.13;filter:drop-shadow(0 0 45px rgba(57,255,20,.25));transform:translateX(-50%) translateY(calc((1 - var(--p,1)) * 120px))}
   .ctaband h2{font-size:clamp(3rem,6vw,6.7rem);max-width:10ch;margin:25px auto 20px}
   .ctaband>p:not(.eyebrow){color:var(--muted);max-width:56ch;margin:0 auto 32px;font-weight:300}
   .ctaband .cta{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
 
-  footer{position:relative;overflow:hidden;color:var(--muted);padding:70px 0 26px}
-  footer .brand span{color:var(--fg)}footer .brand img{filter:invert(calc(1 - var(--inv)))}
-  footer .cols{display:grid;grid-template-columns:1.35fr .8fr 1.3fr 1fr;gap:48px;margin-bottom:72px}
-  footer h4{color:var(--fg);font-size:13px;font-weight:500;margin-bottom:17px}
-  footer a{color:var(--muted);display:block;font-size:13px;font-weight:300;padding:4px 0;transition:color .25s}footer a:hover{color:var(--accent)}
-  .foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px}
-  .tagline{font-family:'General Sans';letter-spacing:.08em;color:var(--fg)}
-  footer:after{content:"LOTUS";display:block;margin:90px auto 0;width:min(100% - 36px,1500px);font-family:'General Sans','Outfit',sans-serif;font-size:clamp(6rem,22.7vw,22rem);font-weight:400;line-height:.67;letter-spacing:-.075em;text-align:center;color:var(--fg);white-space:nowrap}
-
-
-  @media(max-width:980px){.nav-links{gap:14px}.nav-links>a:not(.btn){display:none}.g3{grid-template-columns:repeat(2,1fr)}.sec-head{grid-template-columns:150px 1fr}.steps,.pill-grid{grid-template-columns:repeat(2,1fr)}.step,.pill-card{border-bottom:1px solid var(--line)}footer .cols{grid-template-columns:1fr 1fr}}
-  @media(max-width:720px){
-    .wrap,.nav-in{width:min(100% - 36px,var(--maxw))}.nav-in{height:70px}
-    body.menu-open{overflow:hidden}.menu-button{display:grid}.nav-links>a:not(.btn){display:flex}.nav-links{display:none}
-    .nav-links.open{position:fixed;inset:70px 0 auto;display:flex;max-height:calc(100dvh - 70px);flex-direction:column;align-items:stretch;gap:0;overflow-y:auto;background:color-mix(in srgb,var(--bg) 97%,transparent);padding:12px 18px 22px;border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
-    .nav-links.open a{min-height:50px;align-items:center;border-bottom:1px solid var(--faint);color:var(--fg)}.nav-links.open a.btn-accent{margin-top:12px;border-bottom:0;color:var(--bg)}
-    .hero{min-height:940px;padding:138px 0 120px}.hero h1{font-size:clamp(4.3rem,20vw,7rem)}.hero p.sub{max-width:39ch}.hero img.petal{width:115vw;right:-43vw;bottom:1%;opacity:.16}.hero-wordmark{font-size:30vw;bottom:.15em}.chips{margin-top:54px}
-    section.block{padding:90px 0}.sec-head{display:block;margin-bottom:50px}.sec-head h2{font-size:clamp(3rem,14vw,5rem);margin-top:19px}.sec-head>p:last-child{margin-top:20px}
-    .g3{grid-template-columns:1fr}.svc{min-height:330px}.svc .ic{margin-bottom:52px}
-    .app-card{grid-template-columns:1fr}.app-brand{min-height:245px;padding:38px}.app-brand img{width:min(100%,260px)}.app-copy{padding:38px 27px 44px}
-    .steps,.pill-grid{grid-template-columns:1fr}.step,.pill-card{border-right:0}.step h3{margin-top:55px}.pill-card:before{margin-bottom:58px}
-    .ctaband{min-height:520px;padding:55px 22px}.ctaband h2{font-size:clamp(3rem,14vw,5rem)}
-    footer .cols{grid-template-columns:1fr;gap:36px}footer:after{font-size:24vw;margin-top:70px}
+  @media(max-width:980px){
+    .clients{grid-template-columns:repeat(2,1fr)}.c-stat{grid-row:auto}
+    .svc-grid{grid-template-columns:repeat(2,1fr)}
+    .showcase{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(2,1fr);padding-top:0}.steps:before,.steps:after{display:none}.step .dot{position:relative;top:auto;left:auto}
+    .step .dot:after{opacity:1;transform:none}
+    .pill-grid{grid-template-columns:repeat(2,1fr)}
+    .about-teaser{grid-template-columns:auto 1fr}.about-teaser .btn{grid-column:1 / -1;justify-self:start}
   }
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
+  @media(max-width:720px){
+    .hero{min-height:920px;padding:130px 0 120px}.hero h1{font-size:clamp(4.3rem,20vw,7rem)}.hero p.sub{max-width:39ch}.hero img.petal{width:115vw;right:-43vw;bottom:1%;opacity:.16}.hero-wordmark{font-size:30vw;bottom:.15em}.chips{margin-top:50px}.scroll-cue{display:none}
+    .clients{grid-auto-rows:auto;gap:12px}.client{padding:16px 16px 18px}.client .logo{min-height:96px}.client .logo img{max-height:56px}.client .meta i{display:none}
+    .svc-grid{grid-template-columns:1fr}.svc{min-height:0}.svc h3{margin-top:40px}
+    .showcase{padding:28px 20px 24px;border-radius:28px}
+    .phone{width:27%;right:0}
+    .steps,.pill-grid{grid-template-columns:1fr}.step{min-height:0}.step h3{margin-top:32px}.pill-card{min-height:0}.pill-card h3:before{margin-bottom:52px}
+    .why-statement{margin-bottom:56px}
+    .about-teaser{grid-template-columns:1fr;text-align:left}.about-teaser .portrait{width:120px}
+    .ctaband{min-height:520px;padding:55px 22px;border-radius:28px}.ctaband h2{font-size:clamp(3rem,14vw,5rem)}
+  }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <header class="nav">
-  <div class="nav-in">
-    <a class="brand" href="#top"><img src="assets/lotus-symbol.svg" alt="Lotus"><span>Lotus</span></a>
-    <button class="menu-button" type="button" aria-label="Abrir menu" aria-controls="main-navigation" aria-expanded="false">☰</button>
+  <div class="nav-in glass">
+    <a class="brand" href="#top" aria-label="Lotus, início"><img src="assets/lotus-symbol.svg" alt=""><span>Lotus</span></a>
+    <button class="menu-button" type="button" aria-label="Abrir menu" aria-controls="main-navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav-links" id="main-navigation" aria-label="Navegação principal">
+      <a href="#clientes">Clientes</a>
       <a href="#servicos">Serviços</a>
       <a href="#aplicativos">Aplicativos</a>
       <a href="/nexlab/">NexLab</a>
       <a href="/nexwash/">NexWash</a>
-      <a href="#processo">Como trabalhamos</a>
-      <a href="#porque">Por que Lotus</a>
+      <a href="/sobre/">Sobre nós</a>
       <a class="btn btn-accent" href="#contato">Fale com a Lotus</a>
     </nav>
   </div>
 </header>
 
 <!-- HERO -->
-<section class="hero" id="top">
+<section class="hero" id="top" data-scroll="exit">
   <img class="petal" src="assets/lotus-symbol-white.png" alt="">
   <div class="wrap">
     <p class="eyebrow">Sistemas · Processos · IA · para PMEs</p>
@@ -190,123 +212,239 @@
     </div>
     <div class="hero-wordmark" aria-hidden="true">LOTUS</div>
   </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<!-- CLIENTES -->
+<div data-theme="light">
+<section class="block" id="clientes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Clientes</p>
+      <h2>Empresas que escolheram a clareza</h2>
+      <p>Do atacado de casa e decoração a laboratórios, lava-rápidos e oficinas: negócios reais, com operações reais, que contam com a Lotus.</p>
+    </div>
+    <div class="clients">
+      <div class="c-stat reveal">
+        <div>
+          <p class="big" aria-label="Mais de 10"><sup>+</sup><span class="count" data-to="10">10</span></p>
+          <h3>PMEs atendidas em diversos nichos</h3>
+          <p>Cada uma com uma realidade diferente, e o mesmo objetivo: sair do caos de planilhas e controles manuais para uma operação clara e medida.</p>
+        </div>
+        <div class="niches" aria-label="Nichos atendidos: casa e decoração, atacado e varejo, e-commerce, laboratórios de prótese dentária, lava-rápidos e estética automotiva">
+          <div class="niches-track" aria-hidden="true">
+            <span>Casa e decoração</span><span>Atacado e varejo</span><span>E-commerce</span><span>Laboratórios de prótese dentária</span><span>Lava-rápidos e estética automotiva</span>
+            <span>Casa e decoração</span><span>Atacado e varejo</span><span>E-commerce</span><span>Laboratórios de prótese dentária</span><span>Lava-rápidos e estética automotiva</span>
+          </div>
+        </div>
+      </div>
+      <a class="client glass reveal" href="https://www.lojaauguri.com.br" target="_blank" rel="noopener">
+        <span class="logo"><img src="assets/clientes/auguri-casa.webp" alt="Auguri Casa" width="368" height="140" loading="lazy"></span>
+        <span class="meta"><span><strong>Auguri Casa</strong><small>Casa e decoração · atacado e varejo</small></span><i aria-hidden="true">→</i></span>
+      </a>
+      <a class="client glass reveal" href="https://www.serenamaison.com.br" target="_blank" rel="noopener">
+        <span class="logo"><img src="assets/clientes/serena-maison.webp" alt="Serena Maison" width="520" height="329" loading="lazy"></span>
+        <span class="meta"><span><strong>Serena Maison</strong><small>Casa e decoração · case de IA</small></span><i aria-hidden="true">→</i></span>
+      </a>
+    </div>
+  </div>
 </section>
 
 <!-- SERVIÇOS -->
-<section class="block" id="servicos" data-theme="light">
+<section class="block" id="servicos">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <p class="eyebrow">O que fazemos</p>
       <h2>Nove frentes para simplificar o seu negócio</h2>
       <p>Dos sistemas à inteligência artificial, do site ao tráfego pago, da infraestrutura à marca — tudo o que a sua PME precisa para crescer com clareza, em um só parceiro.</p>
     </div>
-    <div class="grid g3">
+    <div class="svc-grid">
 
-      <div class="svc">
+      <article class="svc glass spot reveal">
         <span class="n">01</span>
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M12.5 13h5M12.5 16.5h3"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M12.5 13h5M12.5 16.5h3"/></svg></div>
         <h3>Sistemas de Gestão, CRM e ERP</h3>
         <p>Desenvolvemos e implantamos sistemas de gestão, CRM e ERP sob medida: vendas, clientes, estoque, financeiro e operação em um só lugar, do jeito que a sua empresa trabalha.</p>
         <div class="tags"><span>CRM</span><span>ERP</span><span>Gestão sob medida</span></div>
-      </div>
+      </article>
 
-      <div class="svc">
+      <article class="svc glass spot reveal">
         <span class="n">02</span>
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/><path d="M12 9.2l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/><path d="M12 9.2l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z"/></svg></div>
         <h3>Automação &amp; IA</h3>
         <p>Agentes de IA, chatbots e robôs que atendem, respondem e executam tarefas repetitivas por você — do WhatsApp às conciliações e relatórios. Menos retrabalho, mais tempo.</p>
         <div class="tags"><span>Agentes de IA</span><span>Chatbots</span><span>Automação de rotinas</span></div>
-      </div>
+      </article>
 
-      <div class="svc">
+      <article class="svc glass spot reveal">
         <span class="n">03</span>
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></div>
         <h3>Desenvolvimento de Sistemas Low-Code</h3>
         <p>Aplicações e portais sob medida em plataformas low-code: você sai do Excel para um sistema de verdade — mais rápido e com menos custo.</p>
         <div class="tags"><span>Apps sob medida</span><span>Integrações</span><span>Entrega ágil</span></div>
-      </div>
+      </article>
 
-      <div class="svc">
+      <article class="svc glass spot reveal">
         <span class="n">04</span>
-        <div class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6M5 11.5v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6M5 11.5v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></div>
         <h3>Infraestrutura de Dados</h3>
         <p>Dados centralizados, organizados e confiáveis: pipelines, bancos e painéis que transformam números espalhados em decisões claras.</p>
         <div class="tags"><span>Bancos de dados</span><span>Pipelines</span><span>Dashboards &amp; BI</span></div>
-      </div>
+      </article>
 
-      <div class="svc">
+      <article class="svc glass spot reveal">
         <span class="n">05</span>
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18M7 13h10M7 16.5h6"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18M7 13h10M7 16.5h6"/></svg></div>
         <h3>Criação e Redesign de Websites</h3>
         <p>Sites institucionais e landing pages modernos, rápidos e pensados para converter — ou o redesign completo do site que já não representa a sua empresa.</p>
         <div class="tags"><span>Redesign</span><span>Landing pages</span><span>SEO</span></div>
-      </div>
+      </article>
 
-      <div class="svc">
+      <article class="svc glass spot reveal">
         <span class="n">06</span>
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
         <h3>Marketing de Performance</h3>
         <p>Tráfego pago com foco em resultado: campanhas no Google e Meta Ads, otimizadas por dados para gerar contatos e vendas — com retorno medido.</p>
         <div class="tags"><span>Tráfego pago</span><span>Google &amp; Meta Ads</span><span>Geração de leads</span></div>
-      </div>
+      </article>
 
-      <div class="svc">
+      <article class="svc glass spot reveal">
         <span class="n">07</span>
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l16-7-4 16-4.5-5.5L3 11z"/><path d="M10.5 13.5 14 10"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l16-7-4 16-4.5-5.5L3 11z"/><path d="M10.5 13.5 14 10"/></svg></div>
         <h3>Branding e Publicidade</h3>
         <p>Marca, presença digital e comunicação que transmitem clareza e geram negócio — da identidade visual às redes sociais.</p>
         <div class="tags"><span>Identidade visual</span><span>Social media</span><span>Campanhas</span></div>
-      </div>
+      </article>
 
-      <div class="svc">
+      <article class="svc glass spot reveal">
         <span class="n">08</span>
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M8 13l3 3 5-6"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M8 13l3 3 5-6"/></svg></div>
         <h3>Consultoria e Treinamentos em Melhoria Contínua</h3>
         <p>Mapeamos seus processos, eliminamos desperdícios e treinamos seu time para manter o ganho. Lean, Kaizen e PDCA aplicados à sua realidade.</p>
         <div class="tags"><span>Lean &amp; Kaizen</span><span>Mapa de processos</span><span>Treinamentos</span></div>
-      </div>
+      </article>
 
-      <div class="svc">
+      <article class="svc glass spot reveal">
         <span class="n">09</span>
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4.5H17M17 14v-1"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4.5H17M17 14v-1"/></svg></div>
         <h3>Serviços de Infraestrutura de Redes</h3>
         <p>Projeto, implantação e gestão da rede da sua empresa — com segurança, estabilidade e desempenho. Sua operação conectada e protegida.</p>
         <div class="tags"><span>Redes</span><span>Segurança</span><span>Wi-Fi corporativo</span></div>
-      </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- APLICATIVOS -->
+<section class="block apps" id="aplicativos" data-theme="dark">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Produtos Lotus</p>
+      <h2>Conheça nossos aplicativos</h2>
+      <p>Três ERPs verticais, cada um desenhado para a rotina de um tipo de negócio. Veja como eles funcionam no dia a dia.</p>
+    </div>
+    <div class="app-list">
+      <article class="showcase glass reveal" data-erp="nexlab" style="--app-glow:#2D6CDF" aria-labelledby="nexlab-title">
+        <span class="spotlight" aria-hidden="true"></span>
+        <div class="showcase-copy">
+          <div class="app-head"><img class="app-logo" src="assets/logo-nexlab-mono-black.svg" alt="NexLab"></div>
+          <p class="erp-tag">ERP · Laboratórios de prótese dentária</p>
+          <h3 id="nexlab-title">O ERP do laboratório de prótese dentária</h3>
+          <p>Ordens de Serviço, produção, provas, estoque, financeiro e relatórios conectados, do pedido do dentista à entrega do trabalho.</p>
+          <ul class="modules" aria-label="Módulos do NexLab"><li>Ordens de Serviço</li><li>Produção e provas</li><li>Estoque</li><li>Financeiro</li><li>Relatórios</li></ul>
+          <a class="app-action" href="/nexlab/">Conhecer o NexLab <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="stage" data-scroll="enter">
+          <div class="laptop"><div class="bezel"><div class="screen"></div></div><div class="base"></div></div>
+          <div class="phone"><div class="screen"></div></div>
+        </div>
+      </article>
+
+      <article class="showcase glass reveal" data-erp="nexwash" style="--app-glow:#22D3EE" aria-labelledby="nexwash-title">
+        <span class="spotlight" aria-hidden="true"></span>
+        <div class="showcase-copy">
+          <div class="app-head"><img class="app-logo" src="assets/logo-nexwash-mono-black.svg" alt="NexWash"></div>
+          <p class="erp-tag">ERP · Lava-rápidos e estética automotiva</p>
+          <h3 id="nexwash-title">O ERP do lava-rápido e da estética automotiva</h3>
+          <p>Atendimentos, fila, clientes, veículos, parceiros, equipe e financeiro numa única plataforma, com todas as lojas na mesma conta.</p>
+          <ul class="modules" aria-label="Módulos do NexWash"><li>Fila de atendimentos</li><li>Clientes e veículos</li><li>Multiloja</li><li>Parceiros</li><li>Financeiro</li></ul>
+          <a class="app-action" href="/nexwash/">Conhecer o NexWash <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="stage" data-scroll="enter">
+          <div class="laptop"><div class="bezel"><div class="screen"></div></div><div class="base"></div></div>
+          <div class="phone"><div class="screen"></div></div>
+        </div>
+      </article>
+
+      <article class="showcase glass reveal" data-erp="nexgarage" style="--app-glow:#F26A1B" aria-labelledby="nexgarage-title">
+        <span class="spotlight" aria-hidden="true"></span>
+        <div class="showcase-copy">
+          <div class="app-head"><img class="app-logo" src="assets/logo-nexgarage-mono-black.svg" alt="NexGarage"><span class="new-badge">Novo</span></div>
+          <p class="erp-tag">ERP · Oficinas mecânicas</p>
+          <h3 id="nexgarage-title">O ERP da oficina mecânica</h3>
+          <p>Do orçamento à ordem de serviço: clientes, veículos, peças, serviços, fornecedores e equipe numa plataforma feita para a rotina da oficina.</p>
+          <ul class="modules" aria-label="Módulos do NexGarage"><li>Orçamentos</li><li>Ordens de Serviço</li><li>Clientes e veículos</li><li>Peças e serviços</li><li>Fornecedores</li></ul>
+          <a class="app-action" href="https://wa.me/5511994755756?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20NexGarage%2C%20o%20ERP%20para%20oficinas%20mec%C3%A2nicas." target="_blank" rel="noopener">Quero conhecer o NexGarage <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="stage" data-scroll="enter">
+          <div class="laptop"><div class="bezel"><div class="screen"></div></div><div class="base"></div></div>
+          <div class="phone"><div class="screen"></div></div>
+        </div>
+      </article>
 
     </div>
   </div>
 </section>
 
-<!-- APLICATIVOS -->
-<section class="block apps" id="aplicativos">
+<!-- CASE AGENTES DE IA -->
+<section class="block agents" id="case-agentes" data-theme="dark">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Produtos Lotus</p>
-      <h2>Conheça nossos aplicativos</h2>
-      <p>Soluções próprias criadas para transformar rotinas complexas em operações mais claras, conectadas e fáceis de acompanhar.</p>
+    <div class="sec-head reveal">
+      <p class="eyebrow">Case · Agentes de IA</p>
+      <h2>Uma equipe de agentes tocando a operação</h2>
+      <p>Para a Serena Maison, criamos uma agente conectada a todas as ferramentas da operação, do Bling ao e-mail e aos marketplaces, que executa as tarefas administrativas do dia a dia. Por trás dela, um organograma de agentes, cada um com a sua função.</p>
     </div>
-    <div class="app-list">
-      <a class="app-card" href="/nexlab/" aria-label="Conhecer o NexLab, sistema de gestão para laboratórios de prótese dentária">
-        <div class="app-brand"><img src="assets/logo-nexlab-mono-black.svg" alt="NexLab"></div>
-        <div class="app-copy">
-          <span class="status">Aplicativo Lotus</span>
-          <h3>Gestão para laboratórios de prótese dentária</h3>
-          <p>Ordens de Serviço, clientes, produção, estoque, financeiro e relatórios conectados em uma plataforma que se adapta à rotina do laboratório.</p>
-          <div class="app-points"><span>Computador e celular</span><span>Implantação acompanhada</span><span>Personalizável</span></div>
-          <span class="app-action">Conhecer o NexLab <span aria-hidden="true">→</span></span>
+    <div class="case-grid">
+      <div class="case-story reveal">
+        <div class="case-client glass"><span><img src="assets/clientes/serena-maison.webp" alt="" width="520" height="329"></span><div><b>Serena Maison</b><small>Casa e decoração · atacado e varejo</small></div></div>
+        <ol class="case-steps">
+          <li><button type="button" aria-current="step"><b>A demanda chega</b><small>Pedidos dos marketplaces, e-mails e as rotinas do dia entram por um só lugar, sem ninguém precisar triar.</small></button></li>
+          <li><button type="button"><b>O Agente CoS organiza</b><small>O Chief of Staff entende cada pedido, define prioridades e delega para o agente certo.</small></button></li>
+          <li><button type="button"><b>Os especialistas executam</b><small>Financeiro, criativos e marketplaces: cada agente faz a sua parte, direto nas ferramentas da operação.</small></button></li>
+          <li><button type="button"><b>Tudo atualizado, com resumo</b><small>Bling, e-mail e marketplaces em dia, e o CoS consolida o que foi feito para o time acompanhar.</small></button></li>
+        </ol>
+        <div class="case-stack"><p>Como construímos</p><ul><li>Open Bot</li><li>Claude Code CLI</li><li>Codex CLI</li><li>Organograma agêntico</li></ul></div>
+      </div>
+
+      <div class="flow glass reveal" role="img" aria-label="Fluxograma: e-mail, pedidos dos marketplaces e rotinas diárias chegam ao Open Bot, que roda sobre o Claude Code e o Codex e aciona o Agente CoS. O CoS delega aos agentes Financeiro, de Criativos, de Marketplaces e a outros especialistas, que executam no Bling, no e-mail e nos marketplaces.">
+        <svg class="flow-lines" aria-hidden="true"></svg>
+        <div class="tier"><span class="tier-label">Entradas</span>
+          <div class="fnode" data-node="email" data-to="bot"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg></i><span>E-mail</span></div>
+          <div class="fnode" data-node="orders" data-to="bot"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></i><span>Pedidos dos marketplaces</span></div>
+          <div class="fnode" data-node="routine" data-to="bot"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span>Rotinas do dia</span></div>
         </div>
-      </a>
-      <a class="app-card" href="/nexwash/" aria-label="Conhecer o NexWash, sistema de gestão para lava-rápidos e estética automotiva">
-        <div class="app-brand"><img src="assets/logo-nexwash-mono-black.svg" alt="NexWash"></div>
-        <div class="app-copy">
-          <span class="status">Aplicativo Lotus</span>
-          <h3>Gestão para lava-rápidos e estética automotiva</h3>
-          <p>Atendimentos, clientes, veículos, parceiros, equipe e financeiro em uma única plataforma — com todas as lojas na mesma conta.</p>
-          <div class="app-points"><span>Computador e celular</span><span>Multiloja</span><span>Implantação acompanhada</span></div>
-          <span class="app-action">Conhecer o NexWash <span aria-hidden="true">→</span></span>
+        <div class="tier"><span class="tier-label">Orquestração</span>
+          <div class="fnode engine" data-node="bot" data-to="cos"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></i><span><b>Open Bot</b><span class="chips"><span>Claude Code CLI</span><span>Codex CLI</span></span></span></div>
         </div>
-      </a>
+        <div class="tier">
+          <div class="fnode cos" data-node="cos" data-to="fin cre mkt more"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></i><span><b>Agente CoS</b><small>Chief of Staff · prioriza, delega e consolida</small></span></div>
+        </div>
+        <div class="tier agents"><span class="tier-label">Especialistas</span>
+          <div class="fnode" data-node="fin" data-to="bling mail"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5v11"/></svg></i><span>Agente Financeiro</span></div>
+          <div class="fnode" data-node="cre" data-to="market"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 3.5a2.1 2.1 0 0 1 3 3L12 16l-4-4z"/><path d="M8 12c-2.5 0-4 1.6-4 4 0 1.5-.6 2.6-1.5 3.5C4 20 6 20.5 8 19.5c2.2-1.1 3-3 3-4.5"/></svg></i><span>Agente de Criativos</span></div>
+          <div class="fnode" data-node="mkt" data-to="market bling"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.5-5h-13z"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></i><span>Agente de Marketplaces</span></div>
+          <div class="fnode more" data-node="more" data-to="mail"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></i><span>Outros especialistas</span></div>
+        </div>
+        <div class="tier"><span class="tier-label">Ferramentas</span>
+          <div class="fnode" data-node="bling"><i><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></i><span>Bling</span></div>
+          <div class="fnode" data-node="mail"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg></i><span>E-mail</span></div>
+          <div class="fnode" data-node="market"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.5-5h-13z"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></i><span>Marketplaces</span></div>
+        </div>
+        <div class="flow-log" aria-live="off"></div>
+        <p class="flow-note">Fluxo simplificado do projeto, para ilustração.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -314,59 +452,72 @@
 <!-- PROCESSO -->
 <section class="block" id="processo" data-theme="light">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <p class="eyebrow">Como trabalhamos</p>
       <h2>Simples, transparente e com resultado medido</h2>
       <p>Você decide; a gente cuida da tecnologia. Toda entrega tem um antes e um depois em número.</p>
     </div>
-    <div class="steps">
-      <div class="step"><div class="num">01</div><h3>Diagnóstico</h3><p>Entendemos sua operação e onde está o gargalo que trava o crescimento.</p></div>
-      <div class="step"><div class="num">02</div><h3>Proposta clara</h3><p>Plano, prazo e resultado esperado — sem letra miúda e sem jargão.</p></div>
-      <div class="step"><div class="num">03</div><h3>Implementação</h3><p>Construímos e colocamos para rodar, com o seu time ao nosso lado.</p></div>
-      <div class="step"><div class="num">04</div><h3>Acompanhamento</h3><p>Medimos o resultado e ajustamos. O ganho precisa aparecer no número.</p></div>
+    <div class="steps" data-scroll="through">
+      <div class="step glass reveal" style="--i:0"><span class="dot"><b>01</b></span><h3>Diagnóstico</h3><p>Entendemos sua operação e onde está o gargalo que trava o crescimento.</p></div>
+      <div class="step glass reveal" style="--i:1"><span class="dot"><b>02</b></span><h3>Proposta clara</h3><p>Plano, prazo e resultado esperado — sem letra miúda e sem jargão.</p></div>
+      <div class="step glass reveal" style="--i:2"><span class="dot"><b>03</b></span><h3>Implementação</h3><p>Construímos e colocamos para rodar, com o seu time ao nosso lado.</p></div>
+      <div class="step glass reveal" style="--i:3"><span class="dot"><b>04</b></span><h3>Acompanhamento</h3><p>Medimos o resultado e ajustamos. O ganho precisa aparecer no número.</p></div>
     </div>
   </div>
 </section>
 
 <!-- POR QUE -->
-<section class="block why" id="porque">
+<section class="block why" id="porque" data-theme="dark">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Por que Lotus</p>
-      <h2>Tecnologia de ponta, em linguagem humana</h2>
-      <p>Diferente das grandes consultorias e das softwarehouses genéricas, entregamos simplicidade que cabe na realidade da pequena e média empresa.</p>
-    </div>
+    <p class="eyebrow" style="margin-bottom:28px">Por que Lotus</p>
+    <p class="why-statement scrub-text">Tecnologia de ponta, em linguagem humana. Diferente das grandes consultorias e das softwarehouses genéricas, entregamos simplicidade que cabe na realidade da pequena e média empresa.</p>
     <div class="pill-grid">
-      <div class="pill-card"><h3>Clareza</h3><p>Se você não entendeu, não está pronto. Falamos a sua língua.</p></div>
-      <div class="pill-card"><h3>Simplicidade</h3><p>Simples por fora, robusto por dentro. No tamanho do seu negócio.</p></div>
-      <div class="pill-card"><h3>Resultado</h3><p>Menos retrabalho, mais tempo e mais margem — sempre mensurável.</p></div>
-      <div class="pill-card"><h3>Parceria</h3><p>A gente cresce quando você cresce. Sucesso medido pelo seu.</p></div>
+      <div class="pill-card glass spot reveal"><h3>Clareza</h3><p>Se você não entendeu, não está pronto. Falamos a sua língua.</p></div>
+      <div class="pill-card glass spot reveal"><h3>Simplicidade</h3><p>Simples por fora, robusto por dentro. No tamanho do seu negócio.</p></div>
+      <div class="pill-card glass spot reveal"><h3>Resultado</h3><p>Menos retrabalho, mais tempo e mais margem — sempre mensurável.</p></div>
+      <div class="pill-card glass spot reveal"><h3>Parceria</h3><p>A gente cresce quando você cresce. Sucesso medido pelo seu.</p></div>
     </div>
   </div>
 </section>
 
-<!-- CTA / CONTATO -->
-<section class="block" id="contato" data-theme="light">
-  <div class="wrap">
-    <div class="ctaband">
-      <img class="petal" src="assets/lotus-symbol-white.png" alt="">
-      <p class="eyebrow" style="color:#b5b5b5">Vamos conversar</p>
-      <h2>Pronto para tirar sua operação do caos?</h2>
-      <p style="color:#c2c2c2">Conte o seu desafio. Em uma conversa rápida, mostramos por onde começar a trazer clareza para o seu negócio.</p>
-      <div class="cta">
-        <a class="btn btn-light" href="mailto:lotus@lotusnegocios.com?subject=Quero%20falar%20com%20a%20Lotus">Enviar e-mail</a>
-        <a class="btn btn-ghost" href="https://wa.me/5511994755756" target="_blank" rel="noopener">WhatsApp</a>
+<!-- SOBRE + CONTATO -->
+<div data-theme="light">
+  <section class="block" id="sobre">
+    <div class="wrap">
+      <a class="about-teaser glass spot reveal" href="/sobre/">
+        <div class="portrait"><img src="sobre/assets/eduardo-carvalho-600.webp" alt="Eduardo Carvalho, Founder da Lotus" loading="lazy" width="600" height="600"></div>
+        <div>
+          <p class="eyebrow">Sobre nós</p>
+          <h2>Nascida de quem viveu o caos da operação.</h2>
+          <p>De processos e melhoria contínua ao low-code, e do low-code à inteligência artificial. Conheça a história da Lotus e de Eduardo Carvalho, Founder.</p>
+        </div>
+        <span class="btn btn-accent">Conhecer a história <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block" id="contato">
+    <div class="wrap">
+      <div class="ctaband" data-scroll="enter">
+        <img class="petal" src="assets/lotus-symbol-white.png" alt="">
+        <p class="eyebrow" style="color:#b5b5b5">Vamos conversar</p>
+        <h2>Pronto para tirar sua operação do caos?</h2>
+        <p>Conte o seu desafio. Em uma conversa rápida, mostramos por onde começar a trazer clareza para o seu negócio.</p>
+        <div class="cta">
+          <a class="btn btn-light" href="mailto:lotus@lotusnegocios.com?subject=Quero%20falar%20com%20a%20Lotus">Enviar e-mail</a>
+          <a class="btn btn-ghost" href="https://wa.me/5511994755756" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 
 <!-- FOOTER -->
 <footer>
   <div class="wrap">
     <div class="cols">
       <div style="max-width:280px">
-        <a class="brand" href="#top" style="margin-bottom:12px"><img src="assets/lotus-symbol-white.svg" alt="Lotus" style="height:32px"><span>Lotus</span></a>
+        <a class="brand" href="#top" style="margin-bottom:12px"><img src="assets/lotus-symbol-white.svg" alt="" style="height:32px;filter:none"><span>Lotus</span></a>
         <p style="font-size:14px">Consultoria de sistemas, processos e IA para pequenas e médias empresas.</p>
       </div>
       <div>
@@ -383,13 +534,15 @@
       </div>
       <div>
         <h4>Soluções</h4>
-        <a href="/nexlab/">Sistema para laboratório de prótese dentária</a>
-        <a href="/nexwash/">Sistema para lava-rápido e estética automotiva</a>
+        <a href="/nexlab/">ERP para laboratório de prótese dentária</a>
+        <a href="/nexwash/">ERP para lava-rápido e estética automotiva</a>
+        <a href="https://wa.me/5511994755756?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20NexGarage%2C%20o%20ERP%20para%20oficinas%20mec%C3%A2nicas." target="_blank" rel="noopener">ERP para oficina mecânica</a>
         <a href="/nexlab/#contato">Avaliar meu laboratório</a>
         <a href="/nexwash/#contato">Avaliar meu lava-rápido</a>
       </div>
       <div>
-        <h4>Contato</h4>
+        <h4>Lotus</h4>
+        <a href="/sobre/">Sobre nós</a>
         <a href="mailto:lotus@lotusnegocios.com">lotus@lotusnegocios.com</a>
         <a href="https://wa.me/5511994755756" target="_blank" rel="noopener">WhatsApp · (11) 99475-5756</a>
         <a href="https://www.linkedin.com/company/lotus-consult-br" target="_blank" rel="noopener">LinkedIn da Lotus</a>
@@ -403,58 +556,43 @@
   </div>
 </footer>
 
+<script src="assets/lotus.js" defer></script>
+<script src="assets/erp-demo.js" defer></script>
+<script src="assets/agents-flow.js" defer></script>
 <script>
-  const menuButton=document.querySelector('.menu-button');
-  const mainNavigation=document.querySelector('.nav-links');
-  const closeMenu=()=>{mainNavigation?.classList.remove('open');document.body.classList.remove('menu-open');menuButton?.setAttribute('aria-expanded','false');menuButton?.setAttribute('aria-label','Abrir menu');if(menuButton)menuButton.textContent='☰'};
-  menuButton?.addEventListener('click',()=>{const open=mainNavigation?.classList.toggle('open')??false;document.body.classList.toggle('menu-open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');menuButton.textContent=open?'×':'☰'});
-  mainNavigation?.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
-  window.addEventListener('resize',()=>{if(window.innerWidth>720)closeMenu()});
-
-  const header=document.querySelector('header.nav');
-  const updateHeader=()=>header?.classList.toggle('scrolled',window.scrollY>18);
-  updateHeader();
-  window.addEventListener('scroll',updateHeader,{passive:true});
-
-  const splitHeroWords=()=>{
-    const title=document.querySelector('.hero-title');
-    if(!title)return;
-    const parts=title.innerHTML.split(/(\s+|<br\s*\/?>)/i);
-    title.innerHTML='';
-    let index=0;
-    parts.forEach(part=>{
-      if(part.trim()===''){title.appendChild(document.createTextNode(' '));return}
-      if(part.toLowerCase().startsWith('<br')){title.appendChild(document.createElement('br'));return}
-      const wrapper=document.createElement('span');
-      const inner=document.createElement('span');
-      wrapper.className='word-wrapper';inner.className='word-inner';inner.textContent=part;
-      inner.style.animationDelay=`${index*.1}s`;index++;
-      wrapper.appendChild(inner);title.appendChild(wrapper);
+  // Título e marca d'água do hero entram palavra por palavra / letra por letra.
+  const splitInto = (el, unit, cls, delay) => {
+    if (!el) return;
+    const parts = unit === 'word' ? el.innerHTML.split(/(\s+|<br\s*\/?>)/i) : [...el.textContent.trim()];
+    el.textContent = '';
+    let i = 0;
+    parts.forEach(part => {
+      if (unit === 'word' && part.trim() === '') { el.append(' '); return; }
+      if (unit === 'word' && /^<br/i.test(part)) { el.append(document.createElement('br')); return; }
+      const wrap = document.createElement('span'), inner = document.createElement('span');
+      wrap.className = `${cls}-wrapper`; inner.className = `${cls}-inner`; inner.textContent = part;
+      inner.style.animationDelay = `${i++ * delay}s`;
+      wrap.append(inner); el.append(wrap);
     });
   };
+  splitInto(document.querySelector('.hero-title'), 'word', 'word', .1);
+  splitInto(document.querySelector('.hero-wordmark'), 'letter', 'letter', .09);
+  document.querySelectorAll('.chip').forEach((c, i) => c.style.animationDelay = `${.9 + i * .05}s`);
 
-  const splitWordmark=()=>{
-    const wordmark=document.querySelector('.hero-wordmark');
-    if(!wordmark)return;
-    const text=wordmark.textContent.trim();wordmark.innerHTML='';
-    [...text].forEach((char,index)=>{
-      const wrapper=document.createElement('span');
-      const inner=document.createElement('span');
-      wrapper.className='letter-wrapper';inner.className='letter-inner';inner.textContent=char;
-      inner.style.animationDelay=`${index*.09}s`;wrapper.appendChild(inner);wordmark.appendChild(wrapper);
-    });
-  };
-
-  splitHeroWords();
-  splitWordmark();
-
-  const revealTargets=document.querySelectorAll('.sec-head,.svc,.app-card,.step,.pill-card,.ctaband');
-  revealTargets.forEach((element,index)=>{element.classList.add('reveal');element.style.transitionDelay=`${Math.min(index%6,3)*.06}s`});
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-    if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
-  }),{threshold:.12,rootMargin:'0px 0px -6%'});
-  revealTargets.forEach(element=>observer.observe(element));
-
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Contador "+10": sobe de 0 até o número quando aparece na tela.
+  document.querySelectorAll('.count').forEach(el => {
+    const to = +el.dataset.to;
+    if (reducedMotion) return;
+    el.textContent = '0';
+    new IntersectionObserver(([e], obs) => {
+      if (!e.isIntersecting) return;
+      obs.disconnect();
+      const t0 = performance.now(), dur = 1600;
+      const tick = now => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }, { threshold: .5 }).observe(el);
+  });
 </script>
 
 </body>

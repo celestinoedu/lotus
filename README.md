@@ -43,6 +43,16 @@ A página institucional também possui a seção **Conheça nossos aplicativos**
 - **LinkedIn:** ajustar a URL da página da empresa.
 - **Fonte Garet:** para fidelidade total, coloque `Garet-Book.woff2`, `Garet-Medium.woff2` e `Garet-Heavy.woff2` em `assets/fonts/`. Sem isso, o site usa **Sora** como fallback (carregada do Google Fonts).
 
+## Base visual compartilhada (`assets/lotus.css` e `assets/lotus.js`)
+
+A home e a página Sobre usam a mesma base: menu flutuante de vidro que assume o tema (claro/escuro) da seção que passa por baixo, cartões de vidro (`.glass`), entrada ao rolar (`.reveal`), brilho que segue o ponteiro (`.spot`), texto que acende palavra por palavra (`.scrub-text`) e efeitos ligados à rolagem: qualquer elemento com `data-scroll="enter|exit|through"` recebe a variável CSS `--p` (0 a 1). Tudo respeita `prefers-reduced-motion`.
+
+Na home, a seção **Aplicativos** apresenta os três ERPs (NexLab, NexWash e NexGarage) com telas simuladas em código (`assets/erp-demo.js` e `.css`, dados fictícios): um roteiro em loop cria uma ordem nova, troca para o quadro, avança um cartão e mostra notificações no computador e no celular. As cores e os módulos de cada app ficam no objeto `APPS` do script. O NexGarage ainda não tem página própria: o botão abre o WhatsApp. A seção **Case · Agentes de IA** (`assets/agents-flow.js` e `.css`) conta o projeto da Serena Maison num fluxograma animado; os nós ligam-se pelo atributo `data-to` e as etapas ficam em `STAGES`. Os logos da seção **Clientes** ficam em `assets/clientes/` (Auguri Casa e Serena Maison, logos oficiais).
+
+## Sobre nós (`/sobre/`)
+
+História da Lotus e trajetória de Eduardo Carvalho (processos e melhoria contínua → low-code → IA; hoje Founder e Forward Deployed Consultant na Lotus e AI Master do G4 OS). Manifesto, propósito, missão e visão vêm do Brand Book. A foto fica em `sobre/assets/` (WebP com JPEG de reserva).
+
 ## Landing NexLab (`/nexlab/`)
 
 Página de produto co-branded Lotus + NexLab, construída com a identidade oficial do NexLab. Inclui screenshots reais do sistema, visão de produto, recursos, fluxo de implementação, qualificação de público, FAQ e formulário de apresentação.
